@@ -136,3 +136,18 @@ function _eq74(mixed $v): bool
 {
     return ! _ne74($v);
 }
+
+/**
+ * Monto con 5 decimales sin pasar por flotante. Con number_format,
+ * 99999999999.99000 salía 99999999999.99001 y la suma de los medios de pago
+ * dejaba de dar el TotalComprobante. Lo que no llega como texto decimal de
+ * hasta 5 decimales sigue por number_format, igual que antes.
+ */
+function _monto5(mixed $v): string
+{
+    if (is_string($v) && preg_match('/^(0|[1-9]\d*)(?:\.(\d{1,5}))?$/D', $v, $partes)) {
+        return $partes[1].'.'.str_pad($partes[2] ?? '', 5, '0');
+    }
+
+    return number_format((float) $v, 5, '.', '');
+}

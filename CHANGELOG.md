@@ -29,6 +29,9 @@ indique lo contrario.
   recepción) (#54).
 
 ### Corregido
+- `TotalMedioPago` sale con los mismos decimales que se enviaron. Pasaba por flotante y con montos
+  grandes cambiaba el último (`99999999999.99000` salía `99999999999.99001`), así que la suma de
+  los medios de pago dejaba de dar el `TotalComprobante`.
 - **[contrato]** El mensaje receptor (MR) se consulta en Hacienda como `{clave}-{consecutivo}`
   (la clave del comprobante recibido y el `NumeroConsecutivoReceptor` de 20 dígitos), que es
   como lo identifica la recepción. Con la clave sola Hacienda responde el estado de la factura
