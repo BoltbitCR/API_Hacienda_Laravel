@@ -929,7 +929,7 @@ function genXMLFe()
 
             // Add TotalMedioPago
             if (isset($o->totalMedioPago) && is_numeric($o->totalMedioPago)) {
-                $xmlString .= '<TotalMedioPago>' . number_format($o->totalMedioPago, 5, '.', '') . '</TotalMedioPago>';
+                $xmlString .= '<TotalMedioPago>' . _monto5($o->totalMedioPago) . '</TotalMedioPago>';
             }
 
             $xmlString .= '</MedioPago>';
@@ -1804,7 +1804,7 @@ function genXMLNC()
 
             // Add TotalMedioPago
             if (isset($o->totalMedioPago) && is_numeric($o->totalMedioPago)) {
-                $xmlString .= '<TotalMedioPago>' . number_format($o->totalMedioPago, 5, '.', '') . '</TotalMedioPago>';
+                $xmlString .= '<TotalMedioPago>' . _monto5($o->totalMedioPago) . '</TotalMedioPago>';
             }
 
             $xmlString .= '</MedioPago>';
@@ -2683,7 +2683,7 @@ function genXMLND()
 
             // Add TotalMedioPago
             if (isset($o->totalMedioPago) && is_numeric($o->totalMedioPago)) {
-                $xmlString .= '<TotalMedioPago>' . number_format($o->totalMedioPago, 5, '.', '') . '</TotalMedioPago>';
+                $xmlString .= '<TotalMedioPago>' . _monto5($o->totalMedioPago) . '</TotalMedioPago>';
             }
 
             $xmlString .= '</MedioPago>';
@@ -3547,7 +3547,7 @@ function genXMLTE()
 
             // Add TotalMedioPago
             if (isset($o->totalMedioPago) && is_numeric($o->totalMedioPago)) {
-                $xmlString .= '<TotalMedioPago>' . number_format($o->totalMedioPago, 5, '.', '') . '</TotalMedioPago>';
+                $xmlString .= '<TotalMedioPago>' . _monto5($o->totalMedioPago) . '</TotalMedioPago>';
             }
 
             $xmlString .= '</MedioPago>';
@@ -4378,7 +4378,7 @@ function genXMLFec()
 
             // Add TotalMedioPago
             if (isset($o->totalMedioPago) && is_numeric($o->totalMedioPago)) {
-                $xmlString .= '<TotalMedioPago>' . number_format($o->totalMedioPago, 5, '.', '') . '</TotalMedioPago>';
+                $xmlString .= '<TotalMedioPago>' . _monto5($o->totalMedioPago) . '</TotalMedioPago>';
             }
 
             $xmlString .= '</MedioPago>';
@@ -5175,7 +5175,7 @@ function genXMLFee()
 
             // Add TotalMedioPago
             if (isset($o->totalMedioPago) && is_numeric($o->totalMedioPago)) {
-                $xmlString .= '<TotalMedioPago>' . number_format($o->totalMedioPago, 5, '.', '') . '</TotalMedioPago>';
+                $xmlString .= '<TotalMedioPago>' . _monto5($o->totalMedioPago) . '</TotalMedioPago>';
             }
 
             $xmlString .= '</MedioPago>';
@@ -5396,7 +5396,7 @@ function genXMLRep()
         tools_reply("Se requiere al menos una línea en el detalle", true);
     }
 
-    $monto = fn ($v) => number_format((float) $v, 5, '.', '');
+    $monto = fn ($v) => _monto5($v);
 
     $x = new \XMLWriter();
     $x->openMemory();
